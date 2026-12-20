@@ -1,0 +1,94 @@
+/* Planetcast Unified Design System · design tokens
+   Layer 1 · primitive   --color-{family}-{step}, --space-{n}, --radius-{name}   Raw values. Never used in a component.
+   Layer 2 · semantic    --color-{role}                                         What a value is for. The only layer that changes per theme.
+   Layer 3 · component   --{component}-{part}-{property}                         Only where a component needs its own handle.
+   Every colour family runs 100 (lightest) to 900 (darkest). Neutral adds 0, 50 and 950 for page and text extremes. */
+
+:root{
+  /* Layer 1 · colour primitives */
+  --color-neutral-0:#FFFFFF;--color-neutral-50:#F3F5F6;--color-neutral-100:#E4E9EC;--color-neutral-200:#CDD5DB;--color-neutral-300:#B3BEC8;--color-neutral-400:#8C99A5;--color-neutral-500:#66737F;--color-neutral-600:#4F5C69;--color-neutral-700:#33404C;--color-neutral-800:#1F2832;--color-neutral-900:#131A22;--color-neutral-950:#0B1016;
+  --color-teal-100:#E1F6F4;--color-teal-200:#B9EBE7;--color-teal-300:#7FDDD7;--color-teal-400:#00CEC6;--color-teal-500:#00A39C;--color-teal-600:#00847F;--color-teal-700:#006E6A;--color-teal-800:#00524F;--color-teal-900:#0B3533;
+  --color-blue-100:#E0EBFC;--color-blue-200:#B7D2FB;--color-blue-300:#7DB4FF;--color-blue-400:#5A97F0;--color-blue-500:#3C7BE0;--color-blue-600:#2A67C8;--color-blue-700:#1B57B3;--color-blue-800:#183F7A;--color-blue-900:#14294A;
+  --color-slate-100:#E3E8EF;--color-slate-200:#D2DAE4;--color-slate-300:#C3CEDC;--color-slate-400:#97A6BA;--color-slate-500:#6F8096;--color-slate-600:#55657A;--color-slate-700:#3E4C5E;--color-slate-800:#333F4F;--color-slate-900:#2A3442;
+  --color-green-100:#DDF3E6;--color-green-200:#A8E7C5;--color-green-300:#4FD392;--color-green-400:#2EC47E;--color-green-500:#18A866;--color-green-600:#12884F;--color-green-700:#0B6B3F;--color-green-800:#0D4A2C;--color-green-900:#12301F;
+  --color-amber-100:#FFF1D6;--color-amber-200:#FCDA94;--color-amber-300:#F5B83D;--color-amber-400:#E3A01C;--color-amber-500:#C98A0A;--color-amber-600:#A16E04;--color-amber-700:#7A5300;--color-amber-800:#59400A;--color-amber-900:#3A2C0C;
+  --color-red-100:#FDE4E2;--color-red-200:#FFC0BC;--color-red-300:#FF8A85;--color-red-400:#F2656A;--color-red-500:#E5484D;--color-red-600:#CB3530;--color-red-700:#B3261E;--color-red-800:#7A1E1B;--color-red-900:#421A1A;
+  --color-orange-100:#FFE8DE;--color-orange-200:#FFC3A8;--color-orange-300:#FF9A70;--color-orange-400:#FF7E4C;--color-orange-500:#FF6327;--color-orange-600:#D84E17;--color-orange-700:#A83A0A;--color-orange-800:#6E2A0D;--color-orange-900:#3D1A0C;
+  --color-cyan-100:#E3F7FA;--color-cyan-200:#B4EEF3;--color-cyan-300:#8DE9EE;--color-cyan-400:#2FD3EA;--color-cyan-500:#00B5D6;--color-cyan-600:#0097B8;--color-cyan-700:#00788C;--color-cyan-800:#0A4F5C;--color-cyan-900:#0D2329;
+  /* Layer 1 · type */
+  --font-family-ui:"Anek Latin","Anek Devanagari","Anek Tamil","Anek Telugu","Anek Bangla","Anek Kannada","Anek Malayalam","Anek Gujarati","Anek Gurmukhi","Anek Odia",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;
+  --font-family-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,"Roboto Mono",monospace;
+  --font-weight-regular:400;--font-weight-medium:500;--font-weight-semibold:600;
+  /* Type styles: use as  font: var(--type-body); letter-spacing: var(--type-body-tracking); */
+  --type-display:600 40px/48px var(--font-family-ui);--type-display-tracking:-.02em;
+  --type-page-title:600 24px/32px var(--font-family-ui);--type-page-title-tracking:-.01em;
+  --type-section-heading:600 18px/26px var(--font-family-ui);--type-section-heading-tracking:0;
+  --type-subheading:600 15px/22px var(--font-family-ui);--type-subheading-tracking:0;
+  --type-body:400 15px/22px var(--font-family-ui);--type-body-tracking:0;
+  --type-body-secondary:400 14px/20px var(--font-family-ui);--type-body-secondary-tracking:0;
+  --type-label:500 14px/18px var(--font-family-ui);--type-label-tracking:0;
+  --type-nav:500 15px/20px var(--font-family-ui);--type-nav-tracking:0;
+  --type-tab:500 15px/20px var(--font-family-ui);--type-tab-tracking:0;
+  --type-button:500 15px/20px var(--font-family-ui);--type-button-tracking:0;
+  --type-input:400 15px/22px var(--font-family-ui);--type-input-tracking:0;
+  --type-table:400 14px/20px var(--font-family-ui);--type-table-tracking:0;
+  --type-caption:400 13px/18px var(--font-family-ui);--type-caption-tracking:0;
+  --type-helper:400 13px/18px var(--font-family-ui);--type-helper-tracking:0;
+  --type-micro:500 12px/16px var(--font-family-ui);--type-micro-tracking:0;
+  --type-statistic:500 30px/36px var(--font-family-ui);--type-statistic-tracking:-.01em;
+  --type-timecode:400 15px/22px var(--font-family-mono);--type-timecode-tracking:0;
+  /* Layer 1 · space, 4 px base */
+  --space-1:2px;--space-2:4px;--space-3:8px;--space-4:12px;--space-5:16px;--space-6:20px;--space-7:24px;--space-8:32px;--space-9:40px;--space-10:48px;--space-11:64px;--space-12:80px;
+  /* Layer 1 · layout */
+  --layout-margin-phone:16px;--layout-margin-tablet:20px;--layout-margin-desktop:24px;--layout-gap:20px;--layout-max-width:1680px;--layout-reading-width:720px;
+  --breakpoint-phone:360px;--breakpoint-tablet:768px;--breakpoint-laptop:1024px;--breakpoint-desktop:1280px;--breakpoint-wide:1680px;
+  /* Layer 1 · radius */
+  --radius-tag:4px;--radius-control:6px;--radius-card:8px;--radius-overlay:12px;--radius-full:999px;
+  /* Layer 1 · motion */
+  --duration-instant:80ms;--duration-fast:140ms;--duration-base:200ms;--duration-slow:320ms;
+  --easing-out:cubic-bezier(.2,.8,.2,1);--easing-in:cubic-bezier(.5,0,.9,.4);--easing-move:cubic-bezier(.4,0,.2,1);
+  /* Layer 3 · density (comfortable is the default) */
+  --density-row-height:44px;--density-control-height:36px;--density-cell-padding-x:12px;--density-card-padding:12px;
+}
+[data-density=compact]{--density-row-height:34px;--density-control-height:32px;--density-cell-padding-x:10px;--density-card-padding:10px}
+[data-density=spacious]{--density-row-height:56px;--density-control-height:44px;--density-cell-padding-x:16px;--density-card-padding:16px}
+
+/* Layer 2 · dark theme: surfaces get lighter as they rise */
+:root,[data-pc=dark]{color-scheme:dark;
+  --color-bg-page:var(--color-neutral-950);--color-bg-nav:var(--color-neutral-950);--color-bg-surface:var(--color-neutral-900);--color-bg-raised:var(--color-neutral-800);--color-bg-sunken:var(--color-neutral-950);--color-bg-hover:var(--color-neutral-800);--color-bg-pressed:var(--color-neutral-700);--color-bg-selected:var(--color-teal-900);--color-bg-disabled:var(--color-neutral-800);--color-bg-inverse:var(--color-neutral-50);--color-text-primary:var(--color-neutral-50);--color-text-secondary:var(--color-neutral-300);--color-text-muted:var(--color-neutral-400);--color-text-disabled:var(--color-neutral-600);--color-text-link:var(--color-teal-300);--color-text-on-action:var(--color-neutral-950);--color-text-inverse:var(--color-neutral-950);--color-border-subtle:var(--color-neutral-800);--color-border-default:var(--color-neutral-700);--color-border-strong:var(--color-neutral-500);--color-focus:var(--color-teal-200);--color-action:var(--color-teal-400);--color-action-hover:var(--color-teal-300);--color-action-pressed:var(--color-teal-500);--color-action-subtle:var(--color-teal-900);--color-action-subtle-hover:var(--color-teal-800);--color-action-secondary:var(--color-neutral-800);--color-action-secondary-hover:var(--color-neutral-700);--color-action-secondary-pressed:var(--color-neutral-600);--color-danger:var(--color-red-300);--color-danger-solid:var(--color-red-300);--color-on-danger:var(--color-red-900);--color-danger-subtle:var(--color-red-900);--color-brand:var(--color-teal-400);--color-status-in-progress:var(--color-blue-300);--color-status-in-progress-bg:var(--color-blue-900);--color-status-in-queue:var(--color-slate-300);--color-status-in-queue-bg:var(--color-slate-900);--color-status-success:var(--color-green-300);--color-status-success-bg:var(--color-green-900);--color-status-warning:var(--color-amber-300);--color-status-warning-bg:var(--color-amber-900);--color-status-error:var(--color-red-300);--color-status-error-bg:var(--color-red-900);--color-status-pending:var(--color-neutral-300);--color-cut-final:var(--color-teal-400);--color-cut-rough:var(--color-orange-500);--color-on-cut:var(--color-neutral-950);--color-agent:var(--color-cyan-300);--color-agent-bg:var(--color-cyan-900);--color-agent-edge-start:var(--color-cyan-400);--color-agent-edge-end:var(--color-green-300);
+  --color-bg-stage:#050505;--color-scrim:rgba(3,6,9,.68);
+  --elevation-1:0 0 0 1px var(--color-neutral-800);--elevation-2:0 0 0 1px var(--color-neutral-700),0 8px 24px rgba(0,0,0,.45);--elevation-3:0 0 0 1px var(--color-neutral-700),0 24px 64px rgba(0,0,0,.6);
+  /* Chart palette: a separate set, checked for colour-blind separation. Not reused for status. */
+  --chart-category-1:#009F99;--chart-category-2:#E0703A;--chart-category-3:#5B8DEF;--chart-category-4:#BD9320;--chart-category-5:#D667A0;--chart-category-6:#5FA84A;--chart-grid:var(--color-neutral-800);--chart-previous:var(--color-neutral-600);
+  --chart-sequence-1:var(--color-teal-800);--chart-sequence-2:var(--color-teal-600);--chart-sequence-3:var(--color-teal-500);--chart-sequence-4:var(--color-teal-300);
+}
+/* Layer 2 · light theme: surfaces stay white and rise with shadow */
+[data-pc=light]{color-scheme:light;
+  --color-bg-page:var(--color-neutral-50);--color-bg-nav:var(--color-neutral-0);--color-bg-surface:var(--color-neutral-0);--color-bg-raised:var(--color-neutral-0);--color-bg-sunken:var(--color-neutral-50);--color-bg-hover:var(--color-neutral-50);--color-bg-pressed:var(--color-neutral-100);--color-bg-selected:var(--color-teal-100);--color-bg-disabled:var(--color-neutral-50);--color-bg-inverse:var(--color-neutral-900);--color-text-primary:var(--color-neutral-950);--color-text-secondary:var(--color-neutral-700);--color-text-muted:var(--color-neutral-600);--color-text-disabled:var(--color-neutral-400);--color-text-link:var(--color-teal-700);--color-text-on-action:var(--color-neutral-0);--color-text-inverse:var(--color-neutral-50);--color-border-subtle:var(--color-neutral-100);--color-border-default:var(--color-neutral-200);--color-border-strong:var(--color-neutral-500);--color-focus:var(--color-teal-700);--color-action:var(--color-teal-700);--color-action-hover:var(--color-teal-800);--color-action-pressed:var(--color-teal-900);--color-action-subtle:var(--color-teal-100);--color-action-subtle-hover:var(--color-teal-200);--color-action-secondary:var(--color-neutral-100);--color-action-secondary-hover:var(--color-neutral-200);--color-action-secondary-pressed:var(--color-neutral-300);--color-danger:var(--color-red-700);--color-danger-solid:var(--color-red-700);--color-on-danger:var(--color-neutral-0);--color-danger-subtle:var(--color-red-100);--color-brand:var(--color-teal-600);--color-status-in-progress:var(--color-blue-700);--color-status-in-progress-bg:var(--color-blue-100);--color-status-in-queue:var(--color-slate-700);--color-status-in-queue-bg:var(--color-slate-100);--color-status-success:var(--color-green-700);--color-status-success-bg:var(--color-green-100);--color-status-warning:var(--color-amber-700);--color-status-warning-bg:var(--color-amber-100);--color-status-error:var(--color-red-700);--color-status-error-bg:var(--color-red-100);--color-status-pending:var(--color-neutral-700);--color-cut-final:var(--color-teal-400);--color-cut-rough:var(--color-orange-500);--color-on-cut:var(--color-neutral-950);--color-agent:var(--color-cyan-700);--color-agent-bg:var(--color-cyan-100);--color-agent-edge-start:var(--color-cyan-600);--color-agent-edge-end:var(--color-green-600);
+  --color-bg-stage:#1A1A1A;--color-scrim:rgba(17,24,31,.46);
+  --elevation-1:0 0 0 1px var(--color-neutral-100),0 1px 2px rgba(17,24,31,.05);--elevation-2:0 0 0 1px rgba(17,24,31,.08),0 8px 24px rgba(17,24,31,.14);--elevation-3:0 0 0 1px rgba(17,24,31,.08),0 24px 64px rgba(17,24,31,.24);
+  --chart-category-1:#00908A;--chart-category-2:#D9601F;--chart-category-3:#3C73D6;--chart-category-4:#B98600;--chart-category-5:#C2498A;--chart-category-6:#3F8A2E;--chart-grid:var(--color-neutral-100);--chart-previous:var(--color-neutral-300);
+  --chart-sequence-1:var(--color-teal-300);--chart-sequence-2:var(--color-teal-500);--chart-sequence-3:var(--color-teal-600);--chart-sequence-4:var(--color-teal-800);
+}
+
+/* Layer 3 · component tokens. Declared with the themes so they resolve inside any theme. */
+:root,[data-pc]{
+  --button-radius:var(--radius-control);--button-height-small:28px;--button-height-default:var(--density-control-height);--button-height-large:44px;--button-padding-x-small:10px;--button-padding-x-default:14px;--button-padding-x-large:20px;--button-icon-gap:8px;--button-icon-size:18px;--button-primary-bg:var(--color-action);--button-primary-text:var(--color-text-on-action);--button-secondary-bg:var(--color-action-secondary);--button-secondary-text:var(--color-text-primary);--button-tertiary-text:var(--color-text-link);--button-destructive-bg:var(--color-danger-subtle);--button-destructive-text:var(--color-danger);--button-disabled-bg:var(--color-bg-disabled);--button-disabled-text:var(--color-text-disabled);
+  --field-height:var(--density-control-height);--field-radius:var(--radius-control);--field-border:var(--color-border-strong);--field-border-focus:var(--color-focus);--field-border-error:var(--color-status-error);--field-bg:var(--color-bg-surface);
+  --chip-status-radius:var(--radius-tag);--chip-status-height:22px;--chip-cut-height:20px;--chip-cut-text:var(--color-on-cut);
+  --card-radius:var(--radius-card);--card-bg:var(--color-bg-surface);--card-border:var(--color-border-subtle);--card-border-hover:var(--color-border-strong);--card-border-selected:var(--color-action);--card-padding:var(--density-card-padding);--card-media-ratio:16/9;--card-title-media-ratio:4/5;--card-placeholder-bg:var(--color-bg-sunken);--card-placeholder-icon:var(--color-text-muted);
+  --nav-rail-width:216px;--nav-rail-width-collapsed:64px;--nav-rail-bg:var(--color-bg-nav);--nav-item-height:40px;--nav-item-text:var(--color-text-secondary);--nav-item-text-active:var(--color-text-primary);--nav-item-bg-active:var(--color-bg-hover);--nav-item-indicator:var(--color-action);--nav-bottom-bar-height:60px;
+  --table-row-height:var(--density-row-height);--table-header-bg:var(--color-bg-sunken);--table-row-hover:var(--color-bg-hover);--table-row-selected:var(--color-bg-selected);--table-divider:var(--color-border-subtle);
+  --widget-radius:var(--radius-card);--widget-bg:var(--color-bg-surface);--widget-padding:16px;--widget-header-height:40px;--widget-gap:var(--layout-gap);
+}
+
+/* Short aliases used inside this reference site and the Contido 2.0 prototype. Product code uses the full names above. */
+:root,[data-pc]{
+  --bg-page:var(--color-bg-page);--bg-nav:var(--color-bg-nav);--bg-surface:var(--color-bg-surface);--bg-raised:var(--color-bg-raised);--bg-sunken:var(--color-bg-sunken);--bg-hover:var(--color-bg-hover);--bg-press:var(--color-bg-pressed);--bg-selected:var(--color-bg-selected);--bg-stage:var(--color-bg-stage);--bg-inverse:var(--color-bg-inverse);--text-1:var(--color-text-primary);--text-2:var(--color-text-secondary);--text-3:var(--color-text-muted);--text-disabled:var(--color-text-disabled);--text-link:var(--color-text-link);--text-on-action:var(--color-text-on-action);--text-inverse:var(--color-text-inverse);--line-subtle:var(--color-border-subtle);--line:var(--color-border-default);--line-strong:var(--color-border-strong);--focus:var(--color-focus);--action:var(--color-action);--action-hover:var(--color-action-hover);--action-press:var(--color-action-pressed);--action-tint:var(--color-action-subtle);--action-tint-hover:var(--color-action-subtle-hover);--neutral-btn:var(--color-action-secondary);--neutral-btn-hover:var(--color-action-secondary-hover);--neutral-btn-press:var(--color-action-secondary-pressed);--danger:var(--color-danger);--danger-solid:var(--color-danger-solid);--danger-on:var(--color-on-danger);--danger-tint:var(--color-danger-subtle);--done:var(--color-status-success);--done-bg:var(--color-status-success-bg);--prog:var(--color-status-in-progress);--prog-bg:var(--color-status-in-progress-bg);--queue:var(--color-status-in-queue);--queue-bg:var(--color-status-in-queue-bg);--warn:var(--color-status-warning);--warn-bg:var(--color-status-warning-bg);--err:var(--color-status-error);--err-bg:var(--color-status-error-bg);--pend:var(--color-status-pending);--cut-fc:var(--color-cut-final);--cut-rc:var(--color-cut-rough);--cut-on:var(--color-on-cut);--brand:var(--color-brand);--agent-bg:var(--color-agent-bg);--agent-text:var(--color-agent);--agent-a:var(--color-agent-edge-start);--agent-b:var(--color-agent-edge-end);--scrim:var(--color-scrim);--pend-bg:transparent;
+  --c1:var(--chart-category-1);--c2:var(--chart-category-2);--c3:var(--chart-category-3);--c4:var(--chart-category-4);--c5:var(--chart-category-5);--c6:var(--chart-category-6);--c-grid:var(--chart-grid);--c-prev:var(--chart-previous);--seq1:var(--chart-sequence-1);--seq2:var(--chart-sequence-2);--seq3:var(--chart-sequence-3);--seq4:var(--chart-sequence-4);
+  --e1:var(--elevation-1);--e2:var(--elevation-2);--e3:var(--elevation-3);
+}
+:root{--font-ui:var(--font-family-ui);--font-mono:var(--font-family-mono);--s-1:var(--space-1);--s-2:var(--space-2);--s-3:var(--space-3);--s-4:var(--space-4);--s-5:var(--space-5);--s-6:var(--space-6);--s-7:var(--space-7);--s-8:var(--space-8);--s-9:var(--space-9);--s-10:var(--space-10);--s-11:var(--space-11);--s-12:var(--space-12);--r-tag:var(--radius-tag);--r-control:var(--radius-control);--r-card:var(--radius-card);--r-overlay:var(--radius-overlay);--r-full:var(--radius-full);--d-instant:var(--duration-instant);--d-fast:var(--duration-fast);--d-base:var(--duration-base);--d-slow:var(--duration-slow);--e-out:var(--easing-out);--e-in:var(--easing-in);--e-move:var(--easing-move);--brand-contido:var(--color-teal-400);--brand-contido-on-light:var(--color-teal-600)}
+[data-density],:root{--row-h:var(--density-row-height);--control-h:var(--density-control-height);--cell-x:var(--density-cell-padding-x);--card-pad:var(--density-card-padding)}
+
+.noanim,.noanim *,.noanim *::before,.noanim *::after{transition:none!important}
